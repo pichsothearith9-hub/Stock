@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងទំនិញ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <img style="width: 100px;height: 100px;border-radius: 100%;padding: 10px;margin-left: 60px;margin-top: 20px;" src="https://i.pinimg.com/736x/e4/75/d3/e475d32e0a2a3a4ba2e1aa01608c873f.jpg" alt="">
+            </div>
+            <h2 style="margin-left: 10px;color: green;">PRIME CAMBODIA</h2>      
+            <a href="#dashboard" class="nav-link"> Dashboard</a>
+            <details class="sidebar-dropdown">
+                <summary> Product Management</summary>
+                <a href="#add"> Add Product</a>
+                <a href="#list"> Product List</a>
+            </details>
+            <details class="sidebar-dropdown">
+                <summary> Category Management</summary>
+                <a href="#list">Category List</a>
+                <a href="#add">Add Category</a>
+            </details>
+            <details class="sidebar-dropdown">
+                <summary> Stock Management</summary>
+                <a href="#history">Stock In</a>
+                <a href="#history">Stock Out</a>
+                <a href="#history">Stock History</a>
+            </details>
+            <details class="sidebar-dropdown">
+                <summary> Sales Management</summary>
+                <a href="#list">New Sale</a>
+                <a href="#history">Sales History</a>
+            </details>
+            <details class="sidebar-dropdown">
+                <summary> Supplier Management</summary>
+                <a href="#list">Supplier List</a>
+                <a href="#add">Add Supplier</a>
+            </details>
+            <details class="sidebar-dropdown">
+                <summary>Customer Management</summary>
+                <a href="#list">Customer List</a>
+                <a href="#add">Add Customer</a>
+            </details>
+            
+            <details class="sidebar-dropdown">
+                <summary>Purchase Management</summary>
+                <a href="#add">New Purchase</a>
+                <a href="#history">Purchase History</a>
+            </details>
+            
+            <details class="sidebar-dropdown">
+                <summary>Employee Management</summary>
+                <a href="#list">Employee List</a>
+                <a href="#add">Add Employee</a>
+            </details>
+            
+            <details class="sidebar-dropdown">
+                <summary>Payment Management</summary>
+                <a href="#list">Payment List</a>
+                <a href="#history">Payment History</a>
+            </details>
+            
+            <details class="sidebar-dropdown">
+                <summary>Expense Management</summary>
+                <a href="#add">Add Expense</a>
+                <a href="#history">Expense History</a>
+            </details>
+            
+            <details class="sidebar-dropdown">
+                <summary>Report Management</summary>
+                <a href="#report">Sales Report</a>
+                <a href="#report">Stock Report</a>
+                <a href="#report">Profit & Loss Report</a>
+            </details>
+            
+            <button type="button" id="themeBtn" class="btn-gray">
+                 Light/Dock
+            </button>
+        </aside>
+
+
+        <main>
+            <h1 id="dashboard">ផ្ទាំងសង្ខេប</h1>
+            <section class="stats">
+                <div class="card">
+                    <select>
+                        <option>Dashboard</option>
+                        <option>Overview</option>
+                        <option>Analytics</option>
+                    </select>
+                </div>
+            
+                <div class="card">
+                    <select>
+                        <option>Product Management</option>
+                        <option>Add Product</option>
+                        <option>Product List</option>
+                    </select>
+                </div>
+            
+                <div class="card">
+                    <select>
+                        <option>Category Management</option>
+                        <option>Add Category</option>
+                        <option>Category List</option>
+                    </select>
+                </div>
+            
+                <div class="card">
+                    <select>
+                        <option>Stock Management</option>
+                        <option>Stock In</option>
+                        <option>Stock Out</option>
+                    </select>
+                </div>
+            
+                <div class="card">
+                    <select>
+                        <option>Sales Management</option>
+                        <option>New Sale</option>
+                        <option>Sales History</option>
+                    </select>
+                </div>
+            
+                <div class="card">
+                    <select>
+                        <option>Supplier Management</option>
+                        <option>Add Supplier</option>
+                        <option>Supplier List</option>
+                    </select>
+                </div>
+            </section>
+
+
+            <section class="panel" id="add">
+                <h3 id="formTitle">បន្ថែមទំនិញ</h3>
+                <form id="form">
+                    <label>កូដទំនិញ <input id="code" required></label>
+                    <label>ឈ្មោះទំនិញ <input id="name" required></label>
+                    <label>ប្រភេទ <input id="category" list="categories" required></label>
+                    <datalist id="categories"></datalist>
+                    <label>ម៉ាក <input id="brand"></label>
+                    <label>ឯកតា
+                        <select id="unit">
+                            <option>ដុំ</option>
+                            <option>កំប៉ុង</option>
+                            <option>ដប</option>
+                            <option>កញ្ចប់</option>
+                            <option>ប្រអប់</option>
+                            <option>កេស</option>
+                            <option>គីឡូ</option>
+                        </select>
+                    </label>
+                    <label>ថ្លៃដើម ($) <input id="cost" type="number" min="0" step="0.01" required></label>
+                    <label>តម្លៃលក់ ($) <input id="price" type="number" min="0" step="0.01" required></label>
+                    <label>ចំនួន <input id="qty" type="number" min="0" step="1" required></label>
+                    <label>ស្តុកអប្បបរមា <input id="min" type="number" min="0" step="1" value="10" required></label>
+                    <label>អ្នកផ្គត់ផ្គង់ <input id="supplier"></label>
+                    <label>ថ្ងៃផុតកំណត់ <input id="expiry" type="date"></label>
+                    <label>រូបភាព <input id="image" type="file" accept="image/*"></label>
+                    <label class="wide">កំណត់ចំណាំ <textarea id="note" rows="2"></textarea></label>
+                    <div class="actions wide">
+                        <button type="submit" id="saveBtn">រក្សាទុក</button>
+                        <button type="reset" class="btn-gray">សម្អាត</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel" id="list">
+                <h3>បញ្ជីទំនិញ</h3>
+                <div class="toolbar">
+                    <input id="search" type="search" placeholder="ស្វែងរក កូដ ឈ្មោះ ម៉ាក...">
+                    <select id="filterCategory"></select>
+                    <select id="filterStatus">
+                        <option value="">គ្រប់ស្ថានភាព</option>
+                        <option value="ok">មានស្តុក</option>
+                        <option value="low">ជិតអស់</option>
+                        <option value="out">អស់ស្តុក</option>
+                        <option value="expired">ផុតកំណត់</option>
+                    </select>
+                    <select id="sort">
+                        <option value="new">ថ្មីបំផុត</option>
+                        <option value="name">តាមឈ្មោះ</option>
+                        <option value="priceAsc">តម្លៃ ទាប → ខ្ពស់</option>
+                        <option value="priceDesc">តម្លៃ ខ្ពស់ → ទាប</option>
+                        <option value="qty">ស្តុកតិចមុន</option>
+                    </select>
+                </div>
+                <div class="actions">
+                    <button type="button" id="csvBtn">ទាញយក CSV</button>
+                    <button type="button" id="backupBtn">បម្រុងទុក</button>
+                    <button type="button" id="restoreBtn" class="btn-gray">ស្ដារទិន្នន័យ</button>
+                    <button type="button" id="printBtn" class="btn-gray">បោះពុម្ព</button>
+                    <input id="restoreFile" type="file" accept=".json" hidden>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>រូប</th>
+                                <th>កូដ</th>
+                                <th>ឈ្មោះ</th>
+                                <th>ប្រភេទ</th>
+                                <th>ថ្លៃដើម</th>
+                                <th>តម្លៃលក់</th>
+                                <th>ចំនួន</th>
+                                <th>ផុតកំណត់</th>
+                                <th>ស្ថានភាព</th>
+                                <th class="no-print">សកម្មភាព</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="pager">
+                    <button type="button" id="prevBtn" class="btn-gray">មុន</button>
+                    <span id="pageInfo"></span>
+                    <button type="button" id="nextBtn" class="btn-gray">បន្ទាប់</button>
+                </div>
+            </section>
+
+            <section class="panel" id="history">
+                <h3>ប្រវត្តិស្តុកចូល / ចេញ</h3>
+                <ul id="logs"></ul>
+            </section>
+        </main>
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>
